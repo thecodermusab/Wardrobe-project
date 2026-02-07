@@ -95,7 +95,7 @@ model User {
   // Relations
   wardrobeItems WardrobeItem[]
   outfits       Outfit[]
-  // shoppingItems ShoppingListItem[]  // Will be added in 02-02
+  shoppingItems ShoppingListItem[]
   // subscriptions Subscription[]  // Will be added in 02-03
 
   @@map("users")
@@ -146,29 +146,29 @@ model WardrobeItem {
 }
 
 model Outfit {
-  id          String   @id @default(cuid())
-  userId      String
-  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   // Outfit metadata
-  name        String
-  notes       String?  @db.Text
-  isAiGenerated Boolean @default(false)  // Track if outfit came from AI suggestions
+  name          String
+  notes         String? @db.Text
+  isAiGenerated Boolean @default(false) // Track if outfit came from AI suggestions
 
   // Optional context
-  occasion    String?  // "Work", "Casual", "Date night", etc.
-  season      Season?  // Seasonal suitability
+  occasion String? // "Work", "Casual", "Date night", etc.
+  season   Season? // Seasonal suitability
 
   // Timestamps
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   // Relations
-  items       OutfitItem[]
+  items OutfitItem[]
 
-  @@map("outfits")
   @@index([userId])
   @@index([userId, isAiGenerated])
+  @@map("outfits")
 }
 
 model OutfitItem {
@@ -179,12 +179,46 @@ model OutfitItem {
   wardrobeItem   WardrobeItem @relation(fields: [wardrobeItemId], references: [id], onDelete: Cascade)
 
   // Optional metadata
-  position       Int?  // Order in outfit (top, bottom, shoes, etc.)
+  position Int? // Order in outfit (top, bottom, shoes, etc.)
 
-  createdAt      DateTime @default(now())
+  createdAt DateTime @default(now())
 
-  @@map("outfit_items")
-  @@unique([outfitId, wardrobeItemId])  // Prevent duplicate items in same outfit
+  @@unique([outfitId, wardrobeItemId]) // Prevent duplicate items in same outfit
   @@index([outfitId])
   @@index([wardrobeItemId])
+  @@map("outfit_items")
+}
+
+model ShoppingListItem {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Item details
+  name     String
+  category ShoppingCategory
+  priority Priority         @default(MEDIUM)
+
+  // Purchase planning
+  estimatedPrice Decimal? @db.Decimal(10, 2)
+  store          String?
+  url            String? // Link to online product
+  notes          String?  @db.Text
+
+  // Purchase tracking
+  isPurchased Boolean   @default(false)
+  purchasedAt DateTime?
+  actualPrice Decimal?  @db.Decimal(10, 2)
+
+  // Optional linking to wardrobe
+  addedToWardrobe Boolean @default(false) // Did this become a wardrobe item?
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId, isPurchased])
+  @@index([userId, priority])
+  @@index([userId, category])
+  @@map("shopping_list_items")
 }
