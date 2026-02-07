@@ -65,3 +65,21 @@ enum Size {
   ONE_SIZE
   CUSTOM
 }
+
+// Models
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations (will be added when respective models are created)
+  // wardrobeItems WardrobeItem[]  // Added in Task 3
+  // outfits       Outfit[]  // Will be added in 02-02
+  // shoppingItems ShoppingListItem[]  // Will be added in 02-02
+  // subscriptions Subscription[]  // Will be added in 02-03
+
+  @@map("users")
+}
