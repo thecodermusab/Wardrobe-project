@@ -12,3 +12,56 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+// Enums for WardrobeItem classifications
+
+enum Category {
+  TOPS
+  BOTTOMS
+  DRESSES
+  OUTERWEAR
+  SHOES
+  ACCESSORIES
+  ACTIVEWEAR
+  SLEEPWEAR
+}
+
+enum Color {
+  BLACK
+  WHITE
+  GRAY
+  BROWN
+  BEIGE
+  RED
+  PINK
+  ORANGE
+  YELLOW
+  GREEN
+  BLUE
+  PURPLE
+  NAVY
+  BURGUNDY
+  OLIVE
+  MULTICOLOR
+}
+
+enum Season {
+  SPRING
+  SUMMER
+  FALL
+  WINTER
+  ALL_SEASON
+}
+
+enum Size {
+  XXS
+  XS
+  S
+  M
+  L
+  XL
+  XXL
+  XXXL
+  ONE_SIZE
+  CUSTOM
+}
