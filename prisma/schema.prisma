@@ -125,7 +125,7 @@ model User {
   wardrobeItems WardrobeItem[]
   outfits       Outfit[]
   shoppingItems ShoppingListItem[]
-  // subscriptions Subscription[]  // Will be added in 02-03
+  subscriptions Subscription[]
 
   @@map("users")
 }
@@ -250,4 +250,42 @@ model ShoppingListItem {
   @@index([userId, priority])
   @@index([userId, category])
   @@map("shopping_list_items")
+}
+
+model Subscription {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Subscription details
+  name     String
+  category SubscriptionCategory
+  status   SubscriptionStatus   @default(ACTIVE)
+
+  // Cost tracking
+  amount   Decimal @db.Decimal(10, 2)
+  currency String  @default("USD") @db.VarChar(3)
+
+  // Billing frequency
+  billingCycle    BillingCycle
+  customCycleDays Int? // For CUSTOM billing cycle (e.g., every 45 days)
+
+  // Payment tracking
+  billingDate     Int? // Day of month for billing (1-31), null for non-monthly
+  nextPaymentDate DateTime? // Calculated next payment date
+  lastPaymentDate DateTime? // Track when last payment occurred
+
+  // Additional metadata
+  url          String? // Link to subscription portal
+  notes        String? @db.Text
+  reminderDays Int?    @default(3) // Days before payment to remind
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId, status])
+  @@index([userId, category])
+  @@index([userId, nextPaymentDate])
+  @@map("subscriptions")
 }
