@@ -66,6 +66,23 @@ enum Size {
   CUSTOM
 }
 
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum ShoppingCategory {
+  CLOTHING
+  SHOES
+  ACCESSORIES
+  WARDROBE_ESSENTIALS
+  SEASONAL
+  SPECIAL_OCCASION
+  OTHER
+}
+
 // Models
 
 model User {
