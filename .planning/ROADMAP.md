@@ -18,7 +18,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Project Foundation** - Initialize Next.js 14 + TypeScript + Tailwind + PostgreSQL + Prisma
 - [x] **Phase 2: Database Schema** - Design and implement complete data models for all features
-- [ ] **Phase 3: UI Framework** - Set up shadcn/ui components, theme system, and navigation
+- [ ] **Phase 3: UI Framework** - Set up shadcn/ui components, theme system, and navigation (PLANNED)
 - [ ] **Phase 4: Image Upload System** - File upload infrastructure and storage management
 - [ ] **Phase 5: Python Background Removal Service** - FastAPI + CarveKit microservice for image processing
 - [ ] **Phase 6: Background Removal Integration** - Connect Next.js to Python service with error handling
@@ -189,7 +189,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 |-------|----------------|--------|-----------|
 | 1. Project Foundation | 5/5 | ✓ Complete | 2026-02-07 |
 | 2. Database Schema | 4/4 | ✓ Complete | 2026-02-07 |
-| 3. UI Framework | 0/6 | Not started | - |
+| 3. UI Framework | 0/6 | Planned | - |
 | 4. Image Upload System | 0/4 | Not started | - |
 | 5. Python Background Removal Service | 0/5 | Not started | - |
 | 6. Background Removal Integration | 0/4 | Not started | - |
