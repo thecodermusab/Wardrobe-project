@@ -75,11 +75,55 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  // Relations (will be added when respective models are created)
-  // wardrobeItems WardrobeItem[]  // Added in Task 3
+  // Relations
+  wardrobeItems WardrobeItem[]
   // outfits       Outfit[]  // Will be added in 02-02
   // shoppingItems ShoppingListItem[]  // Will be added in 02-02
   // subscriptions Subscription[]  // Will be added in 02-03
 
   @@map("users")
+}
+
+model WardrobeItem {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Core metadata
+  name     String
+  category Category
+  color    Color
+  brand    String?
+  size     Size?
+  season   Season   @default(ALL_SEASON)
+
+  // Purchase & value tracking
+  purchaseDate  DateTime?
+  purchasePrice Decimal?  @db.Decimal(10, 2)
+
+  // Image management (critical - background removal feature)
+  imageOriginal  String? // Path to original uploaded image
+  imageProcessed String? // Path to background-removed image
+
+  // Organization & discovery
+  tags  String[] // Array for flexible tagging
+  notes String?  @db.Text
+
+  // Usage tracking
+  wearCount  Int       @default(0)
+  isFavorite Boolean   @default(false)
+  lastWornAt DateTime?
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  // outfitItems OutfitItem[]  // Will be added in 02-02
+
+  @@index([userId, category])
+  @@index([userId, color])
+  @@index([userId, season])
+  @@index([userId, isFavorite])
+  @@map("wardrobe_items")
 }
