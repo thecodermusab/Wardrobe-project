@@ -122,10 +122,11 @@ model User {
   updatedAt DateTime @updatedAt
 
   // Relations
-  wardrobeItems WardrobeItem[]
-  outfits       Outfit[]
-  shoppingItems ShoppingListItem[]
-  subscriptions Subscription[]
+  wardrobeItems     WardrobeItem[]
+  outfits           Outfit[]
+  shoppingItems     ShoppingListItem[]
+  subscriptions     Subscription[]
+  aiRecommendations AIRecommendation[]
 
   @@map("users")
 }
@@ -193,7 +194,8 @@ model Outfit {
   updatedAt DateTime @updatedAt
 
   // Relations
-  items OutfitItem[]
+  items             OutfitItem[]
+  aiRecommendations AIRecommendation[]
 
   @@index([userId])
   @@index([userId, isAiGenerated])
@@ -288,4 +290,36 @@ model Subscription {
   @@index([userId, category])
   @@index([userId, nextPaymentDate])
   @@map("subscriptions")
+}
+
+model AIRecommendation {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Context that generated this recommendation
+  occasion    String? // "Work", "Date night", "Casual weekend"
+  weather     String? // Weather conditions at time of recommendation
+  temperature Decimal? @db.Decimal(5, 2) // Temperature in Celsius
+
+  // The recommendation
+  outfitId String? // If user saved this as an actual outfit
+  outfit   Outfit? @relation(fields: [outfitId], references: [id], onDelete: SetNull)
+
+  itemIds   String[] // Array of wardrobe item IDs suggested
+  reasoning String?  @db.Text // AI's explanation for this outfit
+
+  // User feedback
+  wasAccepted Boolean @default(false)
+  rating      Int? // 1-5 star rating from user
+  feedback    String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([userId, wasAccepted])
+  @@index([userId, createdAt])
+  @@map("ai_recommendations")
 }
