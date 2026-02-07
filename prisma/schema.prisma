@@ -83,6 +83,35 @@ enum ShoppingCategory {
   OTHER
 }
 
+enum BillingCycle {
+  WEEKLY
+  BIWEEKLY
+  MONTHLY
+  QUARTERLY
+  SEMIANNUALLY
+  YEARLY
+  CUSTOM
+}
+
+enum SubscriptionCategory {
+  STREAMING
+  FASHION
+  BEAUTY
+  FITNESS
+  FOOD
+  UTILITIES
+  SOFTWARE
+  MEMBERSHIPS
+  OTHER
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  PAUSED
+  CANCELLED
+  TRIAL
+}
+
 // Models
 
 model User {
