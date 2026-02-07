@@ -50,7 +50,7 @@ Plans:
 **Plans**: 4 plans
 
 Plans:
-- [ ] 02-01: Define core models (User, WardrobeItem with enums)
+- [x] 02-01: Define core models (User, WardrobeItem with enums)
 - [ ] 02-02: Define outfit and shopping models (Outfit, ShoppingListItem)
 - [ ] 02-03: Define financial models (Subscription with billing cycles)
 - [ ] 02-04: Create migrations, seed data, and generate Prisma Client types
@@ -188,7 +188,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Project Foundation | 5/5 | ✓ Complete | 2026-02-07 |
-| 2. Database Schema | 0/4 | Planned | - |
+| 2. Database Schema | 1/4 | In Progress | - |
 | 3. UI Framework | 0/6 | Not started | - |
 | 4. Image Upload System | 0/4 | Not started | - |
 | 5. Python Background Removal Service | 0/5 | Not started | - |
@@ -199,4 +199,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 10. AI Outfit Suggestions | 0/6 | Not started | - |
 | 11. Production Polish | 0/5 | Not started | - |
 
-**Total**: 5/57 plans complete (9%)
+**Total**: 6/57 plans complete (11%)
